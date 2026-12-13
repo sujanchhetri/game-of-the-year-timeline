@@ -9,7 +9,7 @@
 ![Rust](https://img.shields.io/badge/Rust-builder-CE422B?style=for-the-badge&logo=rust&logoColor=white)
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
-![Tiny JS](https://img.shields.io/badge/JavaScript-12_lines-15110b?style=for-the-badge)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
 
 ![Winners](https://img.shields.io/badge/winners-13-f2c14e?style=flat-square)
 ![Categories](https://img.shields.io/badge/categories-382-f2c14e?style=flat-square)
@@ -68,10 +68,11 @@ A **"Do the award shows agree?"** table, **Biggest nights** and **Most nominated
 - 🗳️ **Five award shows compared.** Each card shows the BAFTA, DICE, GDC and Golden Joystick picks, and a year-by-year agreement table shows where they split.
 - 📊 **Calculated stats.** Awards per night, record nights, most nominations, publisher wins and clean sweeps are all counted from the data at build time. Nothing is typed in by hand.
 - 🎮 **Played tracker.** Tap **Played it** on any winner, and a CSS counter tracks how many you've played.
-- 💾 **Remembers your progress.** Played ticks are saved in your browser (localStorage). Nothing is sent anywhere.
-- 🎬 **Animated.** A floating trophy with turning light rays, a shimmering title, a spine that draws itself, and cards and bars that reveal as you scroll. All of it switches off for users who turn on "reduce motion".
+- 🔎 **Find a game.** Search every category and nominee by game, studio, actor or composer, then tap a result to jump to that category.
+- 💾 **Remembers your progress.** Played ticks are saved in your browser (localStorage). Nothing is sent anywhere. A meter fills as you go, and playing all 13 triggers a celebration.
+- 🎬 **Animated.** A floating trophy circled by twinkling canvas sparkles, stats that count up, gold confetti when you tick a game, cards that tilt towards your cursor, a spine that draws itself, and panels, table rows and bars that reveal as you scroll. All of it switches off for users who turn on "reduce motion".
 - 👁️ **Visitor counter** in the footer, via [hits.sh](https://hits.sh).
-- ⚡ **Zero runtime dependencies.** One static HTML file. The only scripts are a 12-line progress saver and a 1-line table labeller for mobile.
+- ⚡ **Zero runtime dependencies.** Static HTML plus a few small compiled TypeScript modules.
 
 <div align="center">
 <img src="assets/preview-mobile.png" alt="Mobile preview" width="280">
@@ -121,14 +122,40 @@ Mistakes get a clear message instead of a broken page:
   • 2027: winners.toml says "Game A" but data/tga/2027.md says "Game B" won Game of the Year
 ```
 
+## 🟦 TypeScript
+
+All interactivity is strict-mode TypeScript in `ts/`, compiled to ES modules in `assets/js/`:
+
+| Module | What it does |
+|---|---|
+| `main.ts` | Entry point; labels the agreement table for mobile |
+| `search.ts` | "Find a game" index and search, built from the page itself |
+| `tracker.ts` | Saves Played ticks, fills the meter, celebrates a full set |
+| `sparkles.ts` | Canvas sparkles orbiting the trophy |
+| `counters.ts` | Count-up animation for the headline stats |
+| `confetti.ts` | Gold confetti and star bursts |
+| `interactions.ts` | 3D card tilt and scroll reveals |
+| `motion.ts` | Shared helpers (reduced motion, canvas sizing) |
+
+```bash
+npm install
+npm run build      # compile ts/ → assets/js/
+npm run watch      # recompile on save
+```
+
+The compiled JS is committed so GitHub Pages serves it with no build step. CI checks it's current.
+
 ## 🛠️ Run it locally
 
 ```bash
 git clone https://github.com/sujanchhetri/game-of-the-year-timeline.git
 cd game-of-the-year-timeline
-cargo run --release        # needs Rust: https://rustup.rs
-open index.html
+npm install && npm run build   # TypeScript → assets/js
+cargo run --release            # data → index.html (needs Rust: https://rustup.rs)
+python3 -m http.server 8000    # then open http://localhost:8000
 ```
+
+Use a local server rather than double-clicking `index.html`: browsers don't load JavaScript modules from `file://`.
 
 ## 📁 Structure
 
@@ -141,9 +168,12 @@ game-of-the-year-timeline/
 ├── templates/page.html      # layout, styles and animations
 ├── src/main.rs              # 🦀 Rust builder, validator and stats
 ├── Cargo.toml
+├── ts/                      # 🟦 TypeScript source (search, tracker, effects)
+├── assets/js/               # compiled JavaScript (served by Pages)
+├── package.json, tsconfig.json
 ├── index.html               # generated output (served by Pages)
 ├── .github/workflows/
-│   └── check.yml            # CI: fails if index.html is out of date
+│   └── check.yml            # CI: type-checks TS, then fails if JS or index.html is out of date
 ├── assets/                  # README screenshots
 ├── LICENSE
 └── README.md

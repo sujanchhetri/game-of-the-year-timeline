@@ -84,6 +84,51 @@
   .stat small{display:block;font-size:.75rem;color:var(--muted)}
   @media(max-width:900px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
   @media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:last-child{grid-column:1/-1}}
+
+  /* ================= TYPESCRIPT-DRIVEN EFFECTS ================= */
+  .hero,main{overflow-x:clip}
+  .trophy canvas{position:absolute;inset:-70%;width:240%;height:240%;pointer-events:none}
+  .burst-layer{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
+  .card.tilting{transform:perspective(800px) rotateX(var(--rx,0)) rotateY(var(--ry,0)) translateY(-4px);transition:transform .08s linear,border-color .3s,box-shadow .3s;
+    background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(242,193,78,.13),transparent 50%),linear-gradient(155deg,var(--panel2),var(--panel) 70%)}
+  .js .panel{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+  .js .panel.in{opacity:1;transform:none}
+  .js .matrix tbody tr{animation:none;opacity:0;transform:translateX(-14px);transition:opacity .5s,transform .5s}
+  .js .matrix tbody tr.in{opacity:1;transform:none}
+  .js footer{opacity:0;transform:translateY(20px);transition:opacity .8s,transform .8s}
+  .js footer.in{opacity:1;transform:none}
+  .cat.flash{animation:flash 1.6s ease-out}
+  @keyframes flash{0%,30%{box-shadow:0 0 0 3px var(--gold),0 0 30px rgba(242,193,78,.6)}100%{box-shadow:none}}
+
+  .find{margin-top:44px}
+  .search{display:flex;align-items:center;gap:10px;padding:0 16px;border-radius:14px;background:rgba(0,0,0,.35);border:1px solid var(--line);transition:border-color .2s,box-shadow .2s}
+  .search:focus-within{border-color:var(--gold);box-shadow:0 0 0 3px rgba(242,193,78,.18)}
+  .search svg{width:20px;height:20px;fill:var(--gold);flex:none}
+  .search input{flex:1;min-height:52px;background:none;border:0;color:var(--ink);font:500 16px 'Inter',sans-serif;outline:none}
+  .search input::placeholder{color:#7d7466}
+  .find-status{font-size:.82rem;color:var(--muted);margin:10px 2px 0}
+  .hits{list-style:none;display:grid;gap:10px;margin-top:12px;max-height:520px;overflow:auto;padding-right:4px}
+  .hit{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:rgba(0,0,0,.22);animation:rise .3s both}
+  .hit-head{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+  .hit-year{font-family:'Anton',sans-serif;color:var(--gold);font-size:1rem}
+  .hit-head b{font-weight:700}
+  .hit-credit{font-size:.75rem;color:var(--muted)}
+  .hit-count{margin-left:auto;font-size:.75rem;color:var(--muted);white-space:nowrap}
+  .hit-cats{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .hit-cats button{font:600 .74rem 'Inter',sans-serif;color:var(--ink);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:99px;padding:6px 11px;min-height:32px;cursor:pointer;transition:border-color .2s,color .2s}
+  .hit-cats button.won{color:#1a1206;background:var(--gold);border-color:var(--gold)}
+  .hit-cats button:hover,.hit-cats button:focus-visible{border-color:var(--gold2);outline:none}
+  .hit-cats button.won::before{content:"\2605  "}
+
+  .meter{height:8px;border-radius:99px;background:rgba(255,255,255,.06);overflow:hidden;margin:10px auto 4px;max-width:320px}
+  .meter i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--deep),var(--gold),var(--gold2));box-shadow:0 0 12px var(--gold);transition:width .8s cubic-bezier(.2,.8,.2,1)}
+  .reset{margin-top:10px;font:600 .74rem 'Inter',sans-serif;color:var(--muted);background:none;border:1px solid var(--line);border-radius:99px;padding:8px 14px;min-height:36px;cursor:pointer}
+  .reset:hover,.reset:focus-visible{color:var(--gold);border-color:var(--gold);outline:none}
+  .toast{position:fixed;left:50%;bottom:24px;z-index:70;transform:translate(-50%,140%);opacity:0;pointer-events:none;padding:14px 22px;border-radius:14px;
+    background:#1c1508;border:1px solid var(--gold);color:var(--ink);font-weight:600;font-size:.9rem;box-shadow:0 0 30px rgba(242,193,78,.45);
+    transition:transform .5s cubic-bezier(.3,1.5,.5,1),opacity .3s;text-align:center;max-width:calc(100vw - 32px)}
+  .toast.show{transform:translate(-50%,0);opacity:1}
+  @media (prefers-reduced-motion:reduce){.js .panel,.js footer,.js .matrix tbody tr{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -92,6 +137,7 @@
   <p class="eyebrow">The Game Awards · {{FIRST}}–{{LATEST}}</p>
   <div class="trophy" aria-hidden="true">
     <div class="rays"></div>
+    <canvas></canvas>
     <svg viewBox="0 0 120 120">
       <defs>
         <linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#a8781e"/><stop offset=".45" stop-color="#ffe29a"/><stop offset="1" stop-color="#c8901f"/></linearGradient>
@@ -220,6 +266,16 @@
     .badge,.entry:nth-child(even) .badge{left:0;right:auto;width:56px;height:56px;font-size:.95rem;top:10px}
   }
 </style>
+<section class="band find" aria-labelledby="find-title">
+  <div class="panel">
+    <h2 id="find-title">Find a game</h2>
+    <p>Search every category and nominee since {{FIRST}}. Tap a category to jump straight to it.</p>
+    <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3a7 7 0 0 1 5.6 11.2l5.1 5.1-1.4 1.4-5.1-5.1A7 7 0 1 1 10 3Zm0 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10Z"/></svg>
+      <input id="find" type="search" placeholder="Try Hades, Naughty Dog or Troy Baker" autocomplete="off" aria-describedby="find-status"></label>
+    <p id="find-status" class="find-status" aria-live="polite">Search needs JavaScript turned on.</p>
+    <ul id="find-results" class="hits"></ul>
+  </div>
+</section>
 <ol class="timeline" aria-label="Game of the Year winners, newest first">
 {{TIMELINE}}</ol>
 
@@ -318,7 +374,11 @@
     <ol class="bars">
 {{CHART}}    </ol>
   </div>
-  <div class="progress"><small>How many Game of the Year winners have you played?</small></div>
+  <div class="progress">
+    <div class="meter" aria-hidden="true"><i></i></div>
+    <small>How many Game of the Year winners have you played?</small>
+    <button class="reset" type="button">Clear my ticks</button>
+  </div>
 </section>
 </main>
 
@@ -361,23 +421,7 @@
   Fan-made tribute. Not affiliated with or endorsed by The Game Awards or any publisher.
 </footer>
 
-<script>
-/* Label table cells on narrow screens */
-{for(const c of document.querySelectorAll('.stack td')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}
-</script>
-<script>
-/* Remembers which games you've ticked as played, in this browser only (localStorage). */
-{
-  const KEY = 'game-of-the-year-timeline:played';
-  const boxes = [...document.querySelectorAll('.entry > input[type=checkbox]')];
-  let saved = [];
-  try { saved = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) {}
-  for (const b of boxes) b.checked = saved.includes(b.id);
-  const save = () => {
-    try { localStorage.setItem(KEY, JSON.stringify(boxes.filter(b => b.checked).map(b => b.id))); } catch (e) {}
-  };
-  for (const b of boxes) b.addEventListener('change', save);
-}
-</script>
+<div class="toast" role="status">You've played every Game of the Year winner. Legendary.</div>
+<script type="module" src="assets/js/main.js"></script>
 </body>
 </html>
