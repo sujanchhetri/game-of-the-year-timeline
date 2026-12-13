@@ -1,0 +1,92 @@
+# ─────────────────────────────────────────────────────────────
+#  Game of the Year at the other big award shows
+#
+#  `year` is the year the GAMES came out, matching The Game Awards.
+#  BAFTA, DICE and GDC hold their ceremonies the following spring,
+#  so their pick for games of year X is announced in year X+1.
+#  Leave a year out (or set pending = true) if the show hasn't happened yet.
+# ─────────────────────────────────────────────────────────────
+
+[[show]]
+id   = "bafta"
+name = "BAFTA Games Awards"
+award = "Best Game"
+note = "Voted by the British Academy's games membership. Ceremony held the following spring."
+picks = [
+  { year = 2014, winner = "Destiny", studio = "Bungie" },
+  { year = 2015, winner = "Fallout 4", studio = "Bethesda Game Studios" },
+  { year = 2016, winner = "Uncharted 4: A Thief's End", studio = "Naughty Dog" },
+  { year = 2017, winner = "What Remains of Edith Finch", studio = "Giant Sparrow" },
+  { year = 2018, winner = "God of War", studio = "Santa Monica Studio" },
+  { year = 2019, winner = "Outer Wilds", studio = "Mobius Digital" },
+  { year = 2020, winner = "Hades", studio = "Supergiant Games" },
+  { year = 2021, winner = "Returnal", studio = "Housemarque" },
+  { year = 2022, winner = "Vampire Survivors", studio = "poncle" },
+  { year = 2023, winner = "Baldur's Gate 3", studio = "Larian Studios" },
+  { year = 2024, winner = "Astro Bot", studio = "Team Asobi" },
+  { year = 2025, winner = "Clair Obscur: Expedition 33", studio = "Sandfall Interactive" },
+  { year = 2026, pending = true },
+]
+
+[[show]]
+id   = "dice"
+name = "D.I.C.E. Awards"
+award = "Game of the Year"
+note = "Voted by members of the Academy of Interactive Arts & Sciences. Ceremony held the following February."
+picks = [
+  { year = 2014, winner = "Dragon Age: Inquisition", studio = "BioWare" },
+  { year = 2015, winner = "Fallout 4", studio = "Bethesda Game Studios" },
+  { year = 2016, winner = "Overwatch", studio = "Blizzard Entertainment" },
+  { year = 2017, winner = "The Legend of Zelda: Breath of the Wild", studio = "Nintendo EPD" },
+  { year = 2018, winner = "God of War", studio = "Santa Monica Studio" },
+  { year = 2019, winner = "Untitled Goose Game", studio = "House House" },
+  { year = 2020, winner = "Hades", studio = "Supergiant Games" },
+  { year = 2021, winner = "It Takes Two", studio = "Hazelight Studios" },
+  { year = 2022, winner = "Elden Ring", studio = "FromSoftware" },
+  { year = 2023, winner = "Baldur's Gate 3", studio = "Larian Studios" },
+  { year = 2024, winner = "Astro Bot", studio = "Team Asobi" },
+  { year = 2025, winner = "Clair Obscur: Expedition 33", studio = "Sandfall Interactive" },
+  { year = 2026, pending = true },
+]
+
+[[show]]
+id   = "gdc"
+name = "Game Developers Choice Awards"
+award = "Game of the Year"
+note = "Voted by game developers. Presented at GDC the following March."
+picks = [
+  { year = 2014, winner = "Middle-earth: Shadow of Mordor", studio = "Monolith Productions" },
+  { year = 2015, winner = "The Witcher 3: Wild Hunt", studio = "CD Projekt Red" },
+  { year = 2016, winner = "Overwatch", studio = "Blizzard Entertainment" },
+  { year = 2017, winner = "The Legend of Zelda: Breath of the Wild", studio = "Nintendo EPD" },
+  { year = 2018, winner = "God of War", studio = "Santa Monica Studio" },
+  { year = 2019, winner = "Untitled Goose Game", studio = "House House" },
+  { year = 2020, winner = "Hades", studio = "Supergiant Games" },
+  { year = 2021, winner = "Inscryption", studio = "Daniel Mullins Games" },
+  { year = 2022, winner = "Elden Ring", studio = "FromSoftware" },
+  { year = 2023, winner = "Baldur's Gate 3", studio = "Larian Studios" },
+  { year = 2024, winner = "Balatro", studio = "LocalThunk" },
+  { year = 2025, winner = "Clair Obscur: Expedition 33", studio = "Sandfall Interactive" },
+  { year = 2026, pending = true },
+]
+
+[[show]]
+id   = "joystick"
+name = "Golden Joystick Awards"
+award = "Ultimate Game of the Year"
+note = "Voted by the public. Held in November of the same year, so very late releases can miss it."
+picks = [
+  { year = 2014, winner = "Dark Souls II", studio = "FromSoftware" },
+  { year = 2015, winner = "The Witcher 3: Wild Hunt", studio = "CD Projekt Red" },
+  { year = 2016, winner = "Dark Souls III", studio = "FromSoftware" },
+  { year = 2017, winner = "The Legend of Zelda: Breath of the Wild", studio = "Nintendo EPD" },
+  { year = 2018, winner = "Fortnite Battle Royale", studio = "Epic Games" },
+  { year = 2019, winner = "Resident Evil 2", studio = "Capcom" },
+  { year = 2020, winner = "The Last of Us Part II", studio = "Naughty Dog" },
+  { year = 2021, winner = "Resident Evil Village", studio = "Capcom" },
+  { year = 2022, winner = "Elden Ring", studio = "FromSoftware" },
+  { year = 2023, winner = "Baldur's Gate 3", studio = "Larian Studios" },
+  { year = 2024, winner = "Black Myth: Wukong", studio = "Game Science" },
+  { year = 2025, winner = "Clair Obscur: Expedition 33", studio = "Sandfall Interactive" },
+  { year = 2026, winner = "Resident Evil Requiem", studio = "Capcom" },
+]

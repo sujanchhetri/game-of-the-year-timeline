@@ -11,32 +11,30 @@
 #    winner     the Game of the Year
 #    studio     developer
 #    publisher  publisher (used for the "wins by publisher" chart)
-#    awards     optional: total awards the winner took that night
 #    note       one short line about the win
-#    nominees   the other Game of the Year nominees
+#
+#  Every category and nominee for a year lives in data/tga/<year>.md,
+#  and the other shows' picks live in data/other-shows.toml.
+#  Award counts, stats and charts are all worked out from those files.
 # ─────────────────────────────────────────────────────────────
 
 [site]
 title    = "Game of the Year"
-subtitle = "Every winner of The Game Awards' top prize since the show began in 2014"
+subtitle = "Every Game of the Year at The Game Awards since 2014, with every category, every nominee, and what BAFTA, DICE, GDC and the Golden Joysticks picked"
 
 [[year]]
 year = 2026
 winner = "Grand Theft Auto VI"
 studio = "Rockstar Games"
 publisher = "Rockstar Games"
-awards = 8
 note = "Rockstar's first Game of the Year. Won 8 of its 9 nominations."
-nominees = ["007 First Light", "Control Resonant", "Phantom Blade Zero", "Resident Evil Requiem", "The Legend of Zelda: Ocarina of Time"]
 
 [[year]]
 year = 2025
 winner = "Clair Obscur: Expedition 33"
 studio = "Sandfall Interactive"
 publisher = "Kepler Interactive"
-awards = 9
 note = "A debut game from a small French studio set the record for wins in one night."
-nominees = ["Death Stranding 2: On the Beach", "Donkey Kong Bananza", "Hades II", "Hollow Knight: Silksong", "Kingdom Come: Deliverance II"]
 
 [[year]]
 year = 2024
@@ -44,7 +42,6 @@ winner = "Astro Bot"
 studio = "Team Asobi"
 publisher = "Sony Interactive Entertainment"
 note = "A cheerful 3D platformer beat several far bigger-budget games."
-nominees = ["Balatro", "Black Myth: Wukong", "Elden Ring: Shadow of the Erdtree", "Final Fantasy VII Rebirth", "Metaphor: ReFantazio"]
 
 [[year]]
 year = 2023
@@ -52,7 +49,6 @@ winner = "Baldur's Gate 3"
 studio = "Larian Studios"
 publisher = "Larian Studios"
 note = "A self-published RPG that won in a packed year."
-nominees = ["Alan Wake 2", "Marvel's Spider-Man 2", "Resident Evil 4", "Super Mario Bros. Wonder", "The Legend of Zelda: Tears of the Kingdom"]
 
 [[year]]
 year = 2022
@@ -60,7 +56,6 @@ winner = "Elden Ring"
 studio = "FromSoftware"
 publisher = "Bandai Namco Entertainment"
 note = "FromSoftware's second Game of the Year: an open world built on Souls design."
-nominees = ["A Plague Tale: Requiem", "God of War Ragnarök", "Horizon Forbidden West", "Stray", "Xenoblade Chronicles 3"]
 
 [[year]]
 year = 2021
@@ -68,7 +63,6 @@ winner = "It Takes Two"
 studio = "Hazelight Studios"
 publisher = "Electronic Arts"
 note = "The first co-op-only game to take the top prize."
-nominees = ["Deathloop", "Metroid Dread", "Psychonauts 2", "Ratchet & Clank: Rift Apart", "Resident Evil Village"]
 
 [[year]]
 year = 2020
@@ -76,7 +70,6 @@ winner = "The Last of Us Part II"
 studio = "Naughty Dog"
 publisher = "Sony Interactive Entertainment"
 note = "A divisive sequel that went on to win big."
-nominees = ["Animal Crossing: New Horizons", "Doom Eternal", "Final Fantasy VII Remake", "Ghost of Tsushima", "Hades"]
 
 [[year]]
 year = 2019
@@ -84,7 +77,6 @@ winner = "Sekiro: Shadows Die Twice"
 studio = "FromSoftware"
 publisher = "Activision"
 note = "FromSoftware's first Game of the Year."
-nominees = ["Control", "Death Stranding", "Resident Evil 2", "Super Smash Bros. Ultimate", "The Outer Worlds"]
 
 [[year]]
 year = 2018
@@ -92,7 +84,6 @@ winner = "God of War"
 studio = "Santa Monica Studio"
 publisher = "Sony Interactive Entertainment"
 note = "Kratos was reinvented as a father in Norse myth."
-nominees = ["Assassin's Creed Odyssey", "Celeste", "Marvel's Spider-Man", "Monster Hunter: World", "Red Dead Redemption 2"]
 
 [[year]]
 year = 2017
@@ -100,7 +91,6 @@ winner = "The Legend of Zelda: Breath of the Wild"
 studio = "Nintendo EPD"
 publisher = "Nintendo"
 note = "The Switch launch game that changed open-world design."
-nominees = ["Horizon Zero Dawn", "Persona 5", "PlayerUnknown's Battlegrounds", "Super Mario Odyssey"]
 
 [[year]]
 year = 2016
@@ -108,7 +98,6 @@ winner = "Overwatch"
 studio = "Blizzard Entertainment"
 publisher = "Blizzard Entertainment"
 note = "The only multiplayer-only shooter to win so far."
-nominees = ["Doom", "Inside", "Titanfall 2", "Uncharted 4: A Thief's End"]
 
 [[year]]
 year = 2015
@@ -116,7 +105,6 @@ winner = "The Witcher 3: Wild Hunt"
 studio = "CD Projekt Red"
 publisher = "CD Projekt"
 note = "Geralt's last adventure set a new standard for story-driven open worlds."
-nominees = ["Bloodborne", "Fallout 4", "Metal Gear Solid V: The Phantom Pain", "Super Mario Maker"]
 
 [[year]]
 year = 2014
@@ -124,4 +112,3 @@ winner = "Dragon Age: Inquisition"
 studio = "BioWare"
 publisher = "Electronic Arts"
 note = "Winner at the very first Game Awards show."
-nominees = ["Bayonetta 2", "Dark Souls II", "Hearthstone: Heroes of Warcraft", "Middle-earth: Shadow of Mordor"]

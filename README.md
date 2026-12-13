@@ -2,7 +2,7 @@
 
 # 🏆 Game of the Year: Every Winner
 
-**An animated timeline of every Game of the Year winner at The Game Awards, 2014–2026**
+**Every Game of the Year at The Game Awards (2014–2026), with all 382 categories and 1,925 nominations, plus what BAFTA, DICE, GDC and the Golden Joysticks picked**
 
 [![Live Demo](https://img.shields.io/badge/Live_Demo-View_Site-f2c14e?style=for-the-badge&logo=githubpages&logoColor=black)](https://sujanchhetri.github.io/game-of-the-year-timeline/)
 &nbsp;
@@ -12,6 +12,9 @@
 ![Tiny JS](https://img.shields.io/badge/JavaScript-12_lines-15110b?style=for-the-badge)
 
 ![Winners](https://img.shields.io/badge/winners-13-f2c14e?style=flat-square)
+![Categories](https://img.shields.io/badge/categories-382-f2c14e?style=flat-square)
+![Nominations](https://img.shields.io/badge/nominations-1%2C925-f2c14e?style=flat-square)
+![Award shows](https://img.shields.io/badge/award_shows-5-a8781e?style=flat-square)
 ![Latest](https://img.shields.io/badge/2026_winner-Grand_Theft_Auto_VI-a8781e?style=flat-square)
 ![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)
 [![Repo views](https://hits.sh/github.com/sujanchhetri/game-of-the-year-timeline.svg?label=repo%20views&color=f2c14e&labelColor=15110b&style=flat-square)](https://hits.sh/github.com/sujanchhetri/game-of-the-year-timeline/)
@@ -27,36 +30,48 @@
 
 ## ✨ About
 
-A trophy-cabinet timeline of every Game of the Year winner at The Game Awards. Each winner sits on a golden spine with its studio, publisher and a note on why it mattered, plus the nominees it beat. A Rust program builds the whole page from one data file.
+A trophy-cabinet timeline of every Game of the Year winner at The Game Awards. Each year's card shows:
 
-## 🏅 The winners
+- the winner, its studio and publisher, and **how many awards it won that night**;
+- **what the other four big shows picked** that year, with the ones that agreed highlighted;
+- the nominees it beat;
+- **every category that year, with every nominee** (around 30 a year).
 
-| Year | Game of the Year | Studio |
-|:---:|---|---|
-| 2026 | **Grand Theft Auto VI** | Rockstar Games |
-| 2025 | **Clair Obscur: Expedition 33** | Sandfall Interactive |
-| 2024 | **Astro Bot** | Team Asobi |
-| 2023 | **Baldur's Gate 3** | Larian Studios |
-| 2022 | **Elden Ring** | FromSoftware |
-| 2021 | **It Takes Two** | Hazelight Studios |
-| 2020 | **The Last of Us Part II** | Naughty Dog |
-| 2019 | **Sekiro: Shadows Die Twice** | FromSoftware |
-| 2018 | **God of War** | Santa Monica Studio |
-| 2017 | **The Legend of Zelda: Breath of the Wild** | Nintendo EPD |
-| 2016 | **Overwatch** | Blizzard Entertainment |
-| 2015 | **The Witcher 3: Wild Hunt** | CD Projekt Red |
-| 2014 | **Dragon Age: Inquisition** | BioWare |
+A **"Do the award shows agree?"** table, **Biggest nights** and **Most nominated** charts, and a wins-by-publisher chart round it off. A Rust program builds the whole page from plain data files.
+
+## 🏅 The winners, and who agreed
+
+| Year | The Game Awards | BAFTA | DICE | GDC | Golden Joysticks |
+|:---:|---|---|---|---|---|
+| 2026 | **Grand Theft Auto VI** | *next spring* | *next spring* | *next spring* | Resident Evil Requiem |
+| 2025 | **Clair Obscur: Expedition 33** | ✅ | ✅ | ✅ | ✅ |
+| 2024 | **Astro Bot** | ✅ | ✅ | Balatro | Black Myth: Wukong |
+| 2023 | **Baldur's Gate 3** | ✅ | ✅ | ✅ | ✅ |
+| 2022 | **Elden Ring** | Vampire Survivors | ✅ | ✅ | ✅ |
+| 2021 | **It Takes Two** | Returnal | ✅ | Inscryption | Resident Evil Village |
+| 2020 | **The Last of Us Part II** | Hades | Hades | Hades | ✅ |
+| 2019 | **Sekiro: Shadows Die Twice** | Outer Wilds | Untitled Goose Game | Untitled Goose Game | Resident Evil 2 |
+| 2018 | **God of War** | ✅ | ✅ | ✅ | Fortnite Battle Royale |
+| 2017 | **The Legend of Zelda: Breath of the Wild** | What Remains of Edith Finch | ✅ | ✅ | ✅ |
+| 2016 | **Overwatch** | Uncharted 4 | ✅ | ✅ | Dark Souls III |
+| 2015 | **The Witcher 3: Wild Hunt** | Fallout 4 | Fallout 4 | ✅ | ✅ |
+| 2014 | **Dragon Age: Inquisition** | Destiny | ✅ | Middle-earth: Shadow of Mordor | Dark Souls II |
+
+<img src="assets/preview-shows.png" alt="Award show agreement table" width="100%">
+
+✅ = same pick as The Game Awards. Only **Baldur's Gate 3** and **Clair Obscur: Expedition 33** swept all five shows.
 
 ## 🚀 Features
 
 - 🏆 **Golden timeline.** Alternating cards on a glowing spine on desktop, a single column on mobile.
-- 📊 **Stats and chart.** The headline stats and the wins-by-publisher bars are calculated from the data at build time.
-- 🎮 **Played tracker.** Tap **Played it** on any winner, and a pure-CSS counter tracks how many you've played.
-- 📂 **Nominees.** Expand any card to see the games it beat.
-- 🎬 **Animated.** A floating trophy with turning light rays, a shimmering title, a spine that draws itself, and cards and bars that reveal as you scroll. All of it is CSS, and it switches off for users who turn on "reduce motion".
+- 📂 **Every category, every nominee.** Open any year to see all its categories (Game of the Year, direction, narrative, art, music, audio, performance, genres, indie, mobile, VR, accessibility, esports, creators and more), with the winner marked and the Game of the Year winner's wins highlighted.
+- 🗳️ **Five award shows compared.** Each card shows the BAFTA, DICE, GDC and Golden Joystick picks, and a year-by-year agreement table shows where they split.
+- 📊 **Calculated stats.** Awards per night, record nights, most nominations, publisher wins and clean sweeps are all counted from the data at build time. Nothing is typed in by hand.
+- 🎮 **Played tracker.** Tap **Played it** on any winner, and a CSS counter tracks how many you've played.
+- 💾 **Remembers your progress.** Played ticks are saved in your browser (localStorage). Nothing is sent anywhere.
+- 🎬 **Animated.** A floating trophy with turning light rays, a shimmering title, a spine that draws itself, and cards and bars that reveal as you scroll. All of it switches off for users who turn on "reduce motion".
 - 👁️ **Visitor counter** in the footer, via [hits.sh](https://hits.sh).
-- 💾 **Remembers your progress.** Played ticks are saved in your browser (localStorage), so they're still there next visit. Nothing is sent anywhere.
-- ⚡ **Zero runtime dependencies.** The output is one static HTML file. The only script is the 12-line progress saver.
+- ⚡ **Zero runtime dependencies.** One static HTML file. The only scripts are a 12-line progress saver and a 1-line table labeller for mobile.
 
 <div align="center">
 <img src="assets/preview-mobile.png" alt="Mobile preview" width="280">
@@ -65,37 +80,46 @@ A trophy-cabinet timeline of every Game of the Year winner at The Game Awards. E
 ## 🦀 How it works
 
 ```
-data/winners.toml   ──┐
-                      ├──►  cargo run --release  ──►  index.html
-templates/page.html ──┘
+data/winners.toml       ──┐
+data/tga/2014…2026.md   ──┼──►  cargo run --release  ──►  index.html
+data/other-shows.toml   ──┤
+templates/page.html     ──┘
 ```
 
 The Rust builder (`src/main.rs`):
 
-1. reads **`data/winners.toml`**, the only file you edit;
-2. **validates** it: no duplicate years, no empty fields, and no winner listed as its own nominee;
-3. **sorts** years newest first, whatever order they're written in;
-4. **calculates** the stats: winner count, top publisher, repeat-winning studios and the record night;
-5. **renders** the timeline and the publisher chart, escaping every value, and writes **`index.html`**.
+1. reads the **winner notes**, the **category file for each year**, and the **other shows' picks**;
+2. **validates** everything: no duplicate years, a category file for every year, a winner in every category, and the Game of the Year winner matching across files;
+3. **counts** each winner's awards that night, the biggest nights, the most-nominated games, publisher wins and clean sweeps. Performance nominations count towards the game named in brackets;
+4. **renders** the timeline, agreement table and charts, escaping every value, and writes **`index.html`**.
 
-### ➕ Add next year's winner
+### ✏️ Category files
 
-```toml
-[[year]]
-year = 2027
-winner = "Some Great Game"
-studio = "Studio Name"
-publisher = "Publisher Name"
-awards = 4                 # optional
-note = "One line on why it won."
-nominees = ["Game A", "Game B", "Game C", "Game D", "Game E"]
+Each year is one plain-text file in `data/tga/`, easy to read and fix:
+
+```markdown
+## Best Narrative
+* Alan Wake 2 (Remedy Entertainment)        ← * marks the winner
+- Baldur's Gate 3 (Larian Studios)          ← - marks a nominee
+- Final Fantasy XVI (Square Enix)
+
+## Best Performance
+* Neil Newbon as Astarion (Baldur's Gate 3)  ← the game goes in brackets
 ```
 
-```bash
-cargo run --release        # ✓ Built index.html: 14 winners
-```
+### ➕ Add next year
 
-The stats, chart, counter and "2014–2027" range all update automatically.
+1. Add a `[[year]]` block to `data/winners.toml` (winner, studio, publisher, note).
+2. Create `data/tga/2027.md` with every category.
+3. Add the 2027 picks to `data/other-shows.toml` (use `pending = true` until a show has voted).
+4. Run `cargo run --release`, then commit.
+
+Mistakes get a clear message instead of a broken page:
+
+```
+✗ needs fixing:
+  • 2027: winners.toml says "Game A" but data/tga/2027.md says "Game B" won Game of the Year
+```
 
 ## 🛠️ Run it locally
 
@@ -110,7 +134,10 @@ open index.html
 
 ```
 game-of-the-year-timeline/
-├── data/winners.toml        # ✏️  every winner (edit this)
+├── data/
+│   ├── winners.toml         # ✏️  one block per year: winner, studio, publisher, note
+│   ├── tga/2014…2026.md     # ✏️  every category and nominee, one file per year
+│   └── other-shows.toml     # ✏️  BAFTA, DICE, GDC, Golden Joystick picks
 ├── templates/page.html      # layout, styles and animations
 ├── src/main.rs              # 🦀 Rust builder, validator and stats
 ├── Cargo.toml
@@ -121,6 +148,10 @@ game-of-the-year-timeline/
 ├── LICENSE
 └── README.md
 ```
+
+## 📚 Sources
+
+Nominees and winners come from each year's Wikipedia article on The Game Awards, and from the Wikipedia lists for the BAFTA Games Award for Best Game, the D.I.C.E. Award for Game of the Year, the Game Developers Choice Award for Game of the Year and the Golden Joystick Award for Game of the Year. The 2026 Game Awards results come from published winners lists. Spotted a mistake? Open an issue or a pull request: every fact is one line in `data/`.
 
 ## ⚖️ Disclaimer
 
