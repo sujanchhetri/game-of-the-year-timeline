@@ -429,5 +429,19 @@
   Fan-made tribute. Not affiliated with or endorsed by The Game Awards or any publisher.
 </footer>
 
+<script>
+/* Remembers which games you've ticked as played, in this browser only (localStorage). */
+{
+  const KEY = 'game-of-the-year-timeline:played';
+  const boxes = [...document.querySelectorAll('.entry > input[type=checkbox]')];
+  let saved = [];
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) {}
+  for (const b of boxes) b.checked = saved.includes(b.id);
+  const save = () => {
+    try { localStorage.setItem(KEY, JSON.stringify(boxes.filter(b => b.checked).map(b => b.id))); } catch (e) {}
+  };
+  for (const b of boxes) b.addEventListener('change', save);
+}
+</script>
 </body>
 </html>

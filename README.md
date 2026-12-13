@@ -9,7 +9,7 @@
 ![Rust](https://img.shields.io/badge/Rust-builder-CE422B?style=for-the-badge&logo=rust&logoColor=white)
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
-![No JS](https://img.shields.io/badge/JavaScript-0_lines-15110b?style=for-the-badge)
+![Tiny JS](https://img.shields.io/badge/JavaScript-12_lines-15110b?style=for-the-badge)
 
 ![Winners](https://img.shields.io/badge/winners-13-f2c14e?style=flat-square)
 ![Latest](https://img.shields.io/badge/2026_winner-Grand_Theft_Auto_VI-a8781e?style=flat-square)
@@ -55,7 +55,8 @@ A trophy-cabinet timeline of every Game of the Year winner at The Game Awards. E
 - 📂 **Nominees.** Expand any card to see the games it beat.
 - 🎬 **Animated.** A floating trophy with turning light rays, a shimmering title, a spine that draws itself, and cards and bars that reveal as you scroll. All of it is CSS, and it switches off for users who turn on "reduce motion".
 - 👁️ **Visitor counter** in the footer, via [hits.sh](https://hits.sh).
-- ⚡ **Zero runtime dependencies.** The output is one static HTML file with no JavaScript.
+- 💾 **Remembers your progress.** Played ticks are saved in your browser (localStorage), so they're still there next visit. Nothing is sent anywhere.
+- ⚡ **Zero runtime dependencies.** The output is one static HTML file. The only script is the 12-line progress saver.
 
 <div align="center">
 <img src="assets/preview-mobile.png" alt="Mobile preview" width="280">
