@@ -1,10 +1,10 @@
 [package]
-name = "goty-timeline"
+name = "game-of-the-year-timeline"
 version = "1.0.0"
 edition = "2021"
 description = "Builds an animated Game of the Year timeline page from a TOML data file"
 license = "MIT"
-repository = "https://github.com/sujanchhetri/goty-timeline"
+repository = "https://github.com/sujanchhetri/game-of-the-year-timeline"
 publish = false
 
 [dependencies]

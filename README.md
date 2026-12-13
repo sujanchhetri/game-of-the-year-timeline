@@ -4,7 +4,7 @@
 
 **An animated timeline of every Game of the Year winner at The Game Awards, 2014–2026**
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-View_Site-f2c14e?style=for-the-badge&logo=githubpages&logoColor=black)](https://sujanchhetri.github.io/goty-timeline/)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-View_Site-f2c14e?style=for-the-badge&logo=githubpages&logoColor=black)](https://sujanchhetri.github.io/game-of-the-year-timeline/)
 &nbsp;
 ![Rust](https://img.shields.io/badge/Rust-builder-CE422B?style=for-the-badge&logo=rust&logoColor=white)
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
@@ -14,8 +14,8 @@
 ![Winners](https://img.shields.io/badge/winners-13-f2c14e?style=flat-square)
 ![Latest](https://img.shields.io/badge/2026_winner-Grand_Theft_Auto_VI-a8781e?style=flat-square)
 ![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)
-[![Repo views](https://hits.sh/github.com/sujanchhetri/goty-timeline.svg?label=repo%20views&color=f2c14e&labelColor=15110b&style=flat-square)](https://hits.sh/github.com/sujanchhetri/goty-timeline/)
-[![Build check](https://github.com/sujanchhetri/goty-timeline/actions/workflows/check.yml/badge.svg)](https://github.com/sujanchhetri/goty-timeline/actions/workflows/check.yml)
+[![Repo views](https://hits.sh/github.com/sujanchhetri/game-of-the-year-timeline.svg?label=repo%20views&color=f2c14e&labelColor=15110b&style=flat-square)](https://hits.sh/github.com/sujanchhetri/game-of-the-year-timeline/)
+[![Build check](https://github.com/sujanchhetri/game-of-the-year-timeline/actions/workflows/check.yml/badge.svg)](https://github.com/sujanchhetri/game-of-the-year-timeline/actions/workflows/check.yml)
 
 <br>
 
@@ -99,8 +99,8 @@ The stats, chart, counter and "2014–2027" range all update automatically.
 ## 🛠️ Run it locally
 
 ```bash
-git clone https://github.com/sujanchhetri/goty-timeline.git
-cd goty-timeline
+git clone https://github.com/sujanchhetri/game-of-the-year-timeline.git
+cd game-of-the-year-timeline
 cargo run --release        # needs Rust: https://rustup.rs
 open index.html
 ```
@@ -108,7 +108,7 @@ open index.html
 ## 📁 Structure
 
 ```
-goty-timeline/
+game-of-the-year-timeline/
 ├── data/winners.toml        # ✏️  every winner (edit this)
 ├── templates/page.html      # layout, styles and animations
 ├── src/main.rs              # 🦀 Rust builder, validator and stats
